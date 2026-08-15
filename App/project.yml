@@ -1,0 +1,42 @@
+name: PadDeck
+options:
+  bundleIdPrefix: dev.codex
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: ""
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  PadDeck:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    resources:
+      - Resources
+    info:
+      path: Resources/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocalNetworkUsageDescription: PadDeck connects to your Mac on the local network to run dashboard actions.
+        NSPhotoLibraryUsageDescription: PadDeck lets you choose a photo for the clock panel background.
+        NSCalendarsFullAccessUsageDescription: PadDeck shows your upcoming calendar events on the dashboard.
+        NSCalendarsUsageDescription: PadDeck shows your upcoming calendar events on the dashboard.
+        NSBonjourServices:
+          - _paddeck._tcp
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.codex.PadDeck
+        TARGETED_DEVICE_FAMILY: "2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
